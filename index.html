@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>5.00 Challenge</title>
+
+<style>
+body{
+  margin:0;
+  background:#0b0b0f;
+  color:white;
+  font-family:Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+}
+
+#time{
+  font-size:70px;
+  font-weight:bold;
+  margin-bottom:40px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#startBtn{
+  background:#00cc66;
+  color:black;
+}
+
+#stopBtn{
+  background:#ff003c;
+  color:white;
+  display:none;
+}
+
+#restartBtn{
+  background:#444;
+  color:white;
+  display:none;
+}
+
+#result{
+  margin-top:20px;
+  font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="time">0.00</div>
+
+<button id="startBtn">Start</button>
+<button id="stopBtn">STOP bei 5.00</button>
+<button id="restartBtn">Restart</button>
+
+<div id="result"></div>
+
+<script>
+let startTime;
+let interval;
+let running=false;
+
+const timeDisplay = document.getElementById("time");
+const result = document.getElementById("result");
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+startBtn.onclick = function(){
+  startTime = Date.now();
+  running = true;
+  result.innerText = "";
+  startBtn.style.display="none";
+  stopBtn.style.display="inline-block";
+
+  interval = setInterval(()=>{
+    let current = (Date.now() - startTime)/1000;
+    timeDisplay.innerText = current.toFixed(2);
+  },10);
+};
+
+stopBtn.onclick = function(){
+  if(!running) return;
+
+  running=false;
+  clearInterval(interval);
+
+  let finalTime = parseFloat(timeDisplay.innerText);
+
+  stopBtn.style.display="none";
+  restartBtn.style.display="inline-block";
+
+  if(finalTime === 5.00){
+    result.innerText="🏆 GEWONNEN!";
+    result.style.color="#00ff88";
+  }else{
+    result.innerText="❌ FAIL! Du warst bei " + finalTime.toFixed(2);
+    result.style.color="#ff003c";
+  }
+};
+
+restartBtn.onclick = function(){
+  timeDisplay.innerText="0.00";
+  result.innerText="";
+  restartBtn.style.display="none";
+  startBtn.style.display="inline-block";
+};
+</script>
+
+</body>
+</html>
